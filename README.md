@@ -27,7 +27,7 @@ Chaque navigateur garde une copie locale des données. Sans foyer partagé, les 
 
 ## Déploiement GitHub Pages
 
-L’application est servie sous le chemin `/darflow-app/` depuis le dépôt de déploiement `kamal-sidki/darflow-app`. Pour préparer une mise à jour, lancez `npm run build -- --base=/darflow-app/`, puis publiez le contenu de `dist` à la racine de la branche de publication. Conservez le fichier `.nojekyll` sur cette branche.
+[DarFlow](https://kamal-sidki.github.io/darflow/) est publié directement depuis ce dépôt. Le [workflow GitHub Pages](.github/workflows/pages.yml) compile et publie l’application à chaque mise à jour de `main`. Le build utilise les variables de dépôt `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` pour retrouver le même foyer partagé.
 
 ## Activer un foyer partagé
 
