@@ -23,15 +23,24 @@ npm run preview
 
 Ouvrez [le build de production](http://localhost:4173) une première fois en ligne. Une fois le service worker actif, vous pouvez recharger et continuer à travailler hors connexion. Sur smartphone, servez le dossier `dist` via HTTPS et installez DarFlow depuis le menu du navigateur ou l’action « Ajouter à l’écran d’accueil » sur iOS. Configurez votre hébergeur pour servir `index.html` sur les routes de l’application.
 
-Les données appartiennent au navigateur, au profil et à l’origine utilisés. Les ports de développement et de prévisualisation ont chacun leurs propres données. Les rappels s’affichent lorsque DarFlow est ouvert. Vous pouvez effacer les données et repartir avec un foyer vide depuis les paramètres.
+Chaque navigateur garde une copie locale des données. Sans foyer partagé, les données appartiennent à l’appareil et à l’origine utilisés. Les rappels s’affichent lorsque DarFlow est ouvert.
 
 ## Déploiement GitHub Pages
 
 L’application est servie sous le chemin `/darflow-app/` depuis le dépôt de déploiement `kamal-sidki/darflow-app`. Pour préparer une mise à jour, lancez `npm run build -- --base=/darflow-app/`, puis publiez le contenu de `dist` à la racine de la branche de publication. Conservez le fichier `.nojekyll` sur cette branche.
 
+## Activer un foyer partagé
+
+1. Dans un projet Supabase dédié, appliquez la [migration SQL](supabase/migrations/202612180001_household_sync.sql) et activez les connexions anonymes dans Authentication. Elles identifient chaque appareil sans demander d’adresse e-mail.
+2. Copiez [.env.example](.env.example) vers `.env.local`. Renseignez l’URL du projet et la clé publique `sb_publishable_…`. Les clés privilégiées doivent rester côté serveur.
+3. Recompilez et publiez le build GitHub Pages. Sans configuration, DarFlow conserve son fonctionnement local.
+4. Sur le téléphone dont vous voulez conserver les listes, ouvrez **Paramètres** → **Foyer partagé** → **Créer un foyer partagé** → **Inviter un téléphone**. Ouvrez le lien sur l’autre appareil et confirmez. L’invitation est utilisable une fois pendant 20 minutes. Le second appareil récupère le contenu du foyer partagé après confirmation du remplacement de ses données locales.
+
+Les modifications faites hors connexion sont transmises au retour du réseau. DarFlow fusionne les modifications distinctes et conserve les suppressions déjà synchronisées. Si le même champ est modifié sur deux appareils, la dernière modification envoyée l’emporte. Chaque appareil conserve ses propres rappels masqués du jour. Pour réassocier un appareil dont le stockage a été effacé, envoyez-lui une nouvelle invitation depuis un appareil encore relié.
+
 ## Modifier le projet
 
-Les écrans et leurs composants métier vivent dans `src/pages` et `src/features`. Le service `src/services/household.ts` centralise la lecture et l’écriture du foyer via une interface de persistance. Pour migrer vers Supabase, adaptez cette interface et le cycle de chargement du fournisseur dans `src/hooks/household.tsx` aux opérations asynchrones.
+Les écrans et leurs composants métier vivent dans `src/pages` et `src/features`. Le service `src/services/household.ts` centralise la copie locale et sa dernière version partagée. `src/services/supabaseSync.ts` contient le client du foyer partagé. Les écritures distantes vérifient la révision avant de valider une modification.
 
 La navigation et les formulaires sont en français. Le document définit `lang` et `dir`, la mise en page utilise des propriétés CSS logiques et les dates passent par `Intl`. Une future traduction pourra déplacer les libellés dans un catalogue de messages.
 
