@@ -1,0 +1,43 @@
+# DarFlow
+
+DarFlow aide un foyer à organiser ses courses, les achats à ramener, ses repas et ses rappels. Les exemples proposés au premier lancement peuvent être modifiés ou supprimés.
+
+## Démarrer
+
+Prérequis · Node.js 20.19+ ou 22.12+ et npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Ouvrez [DarFlow en développement](http://localhost:5173). Le projet utilise React, Vite, TypeScript, Tailwind CSS, Lucide React, Motion et React Router.
+
+## Vérifier et essayer le mode hors connexion
+
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
+
+Ouvrez [le build de production](http://localhost:4173) une première fois en ligne. Une fois le service worker actif, vous pouvez recharger et continuer à travailler hors connexion. Sur smartphone, servez le dossier `dist` via HTTPS et installez DarFlow depuis le menu du navigateur ou l’action « Ajouter à l’écran d’accueil » sur iOS. Configurez votre hébergeur pour servir `index.html` sur les routes de l’application.
+
+Les données appartiennent au navigateur, au profil et à l’origine utilisés. Les ports de développement et de prévisualisation ont chacun leurs propres données. Les rappels s’affichent lorsque DarFlow est ouvert. Vous pouvez effacer les données et repartir avec un foyer vide depuis les paramètres.
+
+## Modifier le projet
+
+Les écrans et leurs composants métier vivent dans `src/pages` et `src/features`. Le service `src/services/household.ts` centralise la lecture et l’écriture du foyer via une interface de persistance. Pour migrer vers Supabase, adaptez cette interface et le cycle de chargement du fournisseur dans `src/hooks/household.tsx` aux opérations asynchrones.
+
+La navigation et les formulaires sont en français. Le document définit `lang` et `dir`, la mise en page utilise des propriétés CSS logiques et les dates passent par `Intl`. Une future traduction pourra déplacer les libellés dans un catalogue de messages.
+
+Les visuels ont été générés avec l’outil ImageGen intégré. Les JPEG sont dans [public/media](public/media).
+
+<details>
+<summary>Prompts des visuels</summary>
+
+> Create one photographic hero asset for DarFlow, a premium warm minimalist Moroccan household organizer. Editorial lifestyle still life, landscape 3:2. A natural beige canvas grocery tote full of a small baguette in a paper sleeve, a bunch of leafy greens, a few ripe tomatoes, on the RIGHT two-thirds of a matte deep forest green studio backdrop (#294D3B), with dark green shadows all around edges to integrate into a dark green web panel, especially left edge. Handle loosely folded, table at bottom. Warm light from upper right, tactile editorial photography, muted olive, weathered tan and warm red highlights. Tightly framed large hero subject, natural proportion, no logos no text no graphics no people. Single photograph.
+
+> A single 3-panel horizontal photographic contact sheet, landscape aspect 3:2, with THREE equal-width side by side vertical panels, no gaps, absolutely no text. For a premium Moroccan domestic meal planning app. Left third: overhead photograph of reddish Moroccan harira with chickpeas and coriander in a shallow sand colored ceramic bowl on beige linen. Middle third: overhead photograph of Moroccan chicken tagine with golden braised chicken, olives, preserved lemon and coriander on a green ceramic plate. Right third: overhead photograph of Moroccan lunch box with rice and roast chicken strips and colorful vegetables in a rectangular cream container. Each dish independently centered in its own panel halfway down, close crop, highest editorial food photography quality, natural light, soft muted warm colors and light stone surface, appetizing. Hard boundaries at exactly one third and two thirds so it can be cropped.
+
+</details>
