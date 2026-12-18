@@ -1,7 +1,7 @@
 import { Bell, House, Leaf, Settings, ShoppingBasket, ShoppingBag, Utensils, X } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHousehold } from "../hooks/household";
 import { bySchedule, localTime } from "../utils/dates";
 import { IconButton } from "../components/ui";
@@ -39,6 +39,7 @@ function Alerts() {
 export default function AppLayout() {
   const { data, notice } = useHousehold();
   const location = useLocation();
+  const content = useRef<HTMLElement>(null);
   const [scrolledPath, setScrolledPath] = useState(location.pathname);
   useEffect(() => {
     if (scrolledPath !== location.pathname) {
@@ -48,7 +49,11 @@ export default function AppLayout() {
   }, [location.pathname, scrolledPath]);
 
   return <>
-    <a className="skip-link" href="#contenu">Aller au contenu</a>
+    <a className="skip-link" href="#contenu" onClick={event => {
+      event.preventDefault();
+      content.current?.focus();
+      content.current?.scrollIntoView();
+    }}>Aller au contenu</a>
     <header className="topbar">
       <div className="topbar-inner">
         <Link className="wordmark" to="/" aria-label="DarFlow, accueil">
@@ -61,7 +66,7 @@ export default function AppLayout() {
         </div>
       </div>
     </header>
-    <main id="contenu" className="main-wrap">
+    <main id="contenu" className="main-wrap" ref={content} tabIndex={-1}>
       <Alerts />
       <motion.div key={location.pathname} initial={{ y: 4 }} animate={{ y: 0 }} transition={{ duration: 0.16 }}>
         <Outlet />

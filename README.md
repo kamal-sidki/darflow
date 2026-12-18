@@ -25,6 +25,10 @@ Ouvrez [le build de production](http://localhost:4173) une première fois en lig
 
 Les données appartiennent au navigateur, au profil et à l’origine utilisés. Les ports de développement et de prévisualisation ont chacun leurs propres données. Les rappels s’affichent lorsque DarFlow est ouvert. Vous pouvez effacer les données et repartir avec un foyer vide depuis les paramètres.
 
+## Déploiement GitHub Pages
+
+L’application est servie sous le chemin `/darflow-app/` depuis le dépôt de déploiement `kamal-sidki/darflow-app`. Pour préparer une mise à jour, lancez `npm run build -- --base=/darflow-app/`, puis publiez le contenu de `dist` à la racine de la branche de publication. Conservez le fichier `.nojekyll` sur cette branche.
+
 ## Modifier le projet
 
 Les écrans et leurs composants métier vivent dans `src/pages` et `src/features`. Le service `src/services/household.ts` centralise la lecture et l’écriture du foyer via une interface de persistance. Pour migrer vers Supabase, adaptez cette interface et le cycle de chargement du fournisseur dans `src/hooks/household.tsx` aux opérations asynchrones.

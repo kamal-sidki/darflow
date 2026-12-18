@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router";
 import { MotionConfig } from "motion/react";
 import AppLayout from "./layouts/AppLayout";
 import { HouseholdProvider } from "./hooks/household";
@@ -10,9 +10,10 @@ import Reminders from "./features/reminders/Reminders";
 import Settings from "./pages/Settings";
 
 export default function App() {
+  const Router = import.meta.env.BASE_URL === "/" ? BrowserRouter : HashRouter;
   return <MotionConfig reducedMotion="user">
     <HouseholdProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={<Home />} />
@@ -24,7 +25,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </HouseholdProvider>
   </MotionConfig>;
 }
