@@ -38,6 +38,12 @@ Chaque navigateur garde une copie locale des données. Sans foyer partagé, les 
 
 Les modifications faites hors connexion sont transmises au retour du réseau. DarFlow fusionne les modifications distinctes et conserve les suppressions déjà synchronisées. Si le même champ est modifié sur deux appareils, la dernière modification envoyée l’emporte. Chaque appareil conserve ses propres rappels masqués du jour. Pour réassocier un appareil dont le stockage a été effacé, envoyez-lui une nouvelle invitation depuis un appareil encore relié.
 
+## Notifications push
+
+Dans **Paramètres → Notifications sur ce téléphone**, activez les notifications et utilisez **Envoyer un test**. Faites cette opération sur chaque téléphone relié. Sur iPhone, ouvrez DarFlow depuis son icône sur l’écran d’accueil. Les rappels sans heure partent à 9 h dans le fuseau horaire enregistré par l’appareil. Le texte des listes et des rappels reste dans DarFlow.
+
+Le serveur utilise la migration `push_notifications` et la fonction `darflow-push`. Après les avoir déployées, planifiez l’envoi chaque minute dans Supabase Cron avec `select darflow.push_tick('https://<projet>.supabase.co/functions/v1/darflow-push')`. La fonction crée sa paire VAPID au premier abonnement et conserve la clé privée dans le schéma privé `darflow`. Chaque abonnement est rattaché à un membre du foyer.
+
 ## Modifier le projet
 
 Les écrans et leurs composants métier vivent dans `src/pages` et `src/features`. Le service `src/services/household.ts` centralise la copie locale et sa dernière version partagée. `src/services/supabaseSync.ts` contient le client du foyer partagé. Les écritures distantes vérifient la révision avant de valider une modification.

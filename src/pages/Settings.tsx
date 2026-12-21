@@ -5,6 +5,7 @@ import { Button, Confirm, PageTitle } from "../components/ui";
 import { emptyHousehold } from "../data/demo";
 import { useHousehold } from "../hooks/household";
 import HouseholdSharing from "../components/HouseholdSharing";
+import PushSettings from "../components/PushSettings";
 import type { Settings as HouseholdSettings } from "../types";
 
 export default function Settings() {
@@ -36,7 +37,7 @@ export default function Settings() {
         <label><span className="inline-label"><Clock3 size={16} /> Heure habituelle de retour</span><input type="time" value={settings.returnTime} onChange={event => field("returnTime", event.target.value)} /></label>
       </section>
       <section className="surface settings-block">
-        <h2><Bell size={20} /> Rappels dans l’application</h2>
+        <h2><Bell size={20} /> Préférences de rappels du foyer</h2>
         <label className="setting-toggle"><span><strong>À ramener</strong><small>À l’heure choisie ou à votre heure de retour</small></span>
           <input type="checkbox" role="switch" checked={settings.bringAlerts} onChange={event => field("bringAlerts", event.target.checked)} /></label>
         <label className="setting-toggle"><span><strong>Tâches et rendez-vous</strong><small>À la date et à l’heure de vos rappels</small></span>
@@ -45,6 +46,7 @@ export default function Settings() {
       <div className="settings-actions"><Button type="submit">Enregistrer les paramètres</Button></div>
     </form>
     <HouseholdSharing />
+    <PushSettings />
     <section className="surface settings-block data-settings">
       <h2><Trash2 size={19} /> {shared.link ? "Données du foyer" : "Données locales"}</h2>
       <p className="muted">{shared.link ? "Effacez les listes, repas, rappels et préférences sur tous les appareils reliés." : "Effacez les listes, repas, rappels et préférences de ce foyer sur cet appareil."}</p>

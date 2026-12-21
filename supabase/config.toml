@@ -1,0 +1,5 @@
+project_id = "darflow"
+
+[functions.darflow-push]
+# The function verifies the user's session or the private scheduler token.
+verify_jwt = false

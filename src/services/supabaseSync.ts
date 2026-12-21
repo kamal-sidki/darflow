@@ -60,3 +60,14 @@ export const sharedHousehold = {
   invite: () => call<string>("darflow_invite"),
   leave: () => call<null>("darflow_leave"),
 };
+
+export async function pushRequest<T>(body: Record<string, unknown>): Promise<T> {
+  const api = await client();
+  const { data, error } = await api.functions.invoke<T>("darflow-push", { body });
+  if (error) {
+    const response = error.context;
+    const payload = response instanceof Response ? await response.json().catch(() => null) : null;
+    throw new Error(typeof payload?.error === "string" ? payload.error : "Le service de notifications est indisponible.");
+  }
+  return data as T;
+}
