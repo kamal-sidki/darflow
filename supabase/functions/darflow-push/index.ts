@@ -17,8 +17,10 @@ interface Subscription {
 interface VapidKeys { publicKey: string; privateKey: string }
 interface Job {
   subscription: Subscription;
-  kind: "bring" | "reminder" | "test";
+  kind: "bring" | "reminder" | "test" | "change";
   tag?: string;
+  title?: string;
+  body?: string;
 }
 
 class RequestError extends Error {
@@ -74,7 +76,9 @@ function checkedSubscription(value: unknown): Subscription {
 
 async function send(job: Job, vapid: VapidKeys) {
   const subscription = checkedSubscription(job.subscription);
-  const request = webpush.generateRequestDetails(subscription, JSON.stringify({ kind: job.kind, tag: job.tag }), {
+  const request = webpush.generateRequestDetails(subscription, JSON.stringify({
+    kind: job.kind, tag: job.tag, title: job.title, body: job.body,
+  }), {
     TTL: 900, urgency: "normal", vapidDetails: { ...vapid, subject: `${origin}/darflow/` },
   });
   const response = await fetch(request.endpoint, {
@@ -109,7 +113,11 @@ Deno.serve(async request => {
     if (action === "dispatch") {
       const dispatch = request.headers.get("x-darflow-dispatch");
       if (!dispatch) throw new RequestError(403, "Accès refusé.");
-      const jobs = await rpc<Job[]>("darflow_push_due", { dispatcher: dispatch });
+      const [dueJobs, changeJobs] = await Promise.all([
+        rpc<Job[]>("darflow_push_due", { dispatcher: dispatch }),
+        rpc<Job[]>("darflow_push_events", { dispatcher: dispatch }),
+      ]);
+      const jobs = [...dueJobs, ...changeJobs];
       if (!jobs.length) return reply({ sent: 0 });
       const vapid = await keys();
       const deliveries = await Promise.allSettled(jobs.map(job => send(job, vapid)));
